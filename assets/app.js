@@ -114,6 +114,7 @@ function renderArticle() {
   }
 
   document.title = essay.title;
+  root.dataset.essayId = essay.id;
   root.innerHTML = `
     <header class="reader-header">
       <div class="eyebrow">Essay</div>

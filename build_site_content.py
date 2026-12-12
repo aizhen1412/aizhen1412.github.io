@@ -1,4 +1,4 @@
-"""Build the site data file from the two source Word documents."""
+"""Build the site data file from the Word and Markdown manuscripts."""
 import json
 import re
 from datetime import date
@@ -11,6 +11,28 @@ ROOT = Path(__file__).parent
 
 def paragraphs(filename):
     return [p.text.strip() for p in Document(ROOT / filename).paragraphs if p.text.strip()]
+
+
+def build_human_value():
+    slug = "human-value-in-the-ai-age"
+    source = (ROOT / "essays" / f"{slug}.md").read_text(encoding="utf-8")
+    title, *body = source.strip().split("\n\n")
+    content = [
+        {"type": "heading", "text": block.removeprefix("## ")}
+        if block.startswith("## ") else block
+        for block in body
+    ]
+    length = sum(len(block) for block in body if not block.startswith("## "))
+    return {
+        "id": slug,
+        "title": title.removeprefix("# "),
+        "excerpt": "如果 AI 能够生成更好的图片，人为什么还要带着相机走上街头？",
+        "date": "2026-12-12",
+        "readingTime": f"约 {(length + 399) // 400} 分钟",
+        "tags": ["随笔", "人工智能", "人的价值", "判断力", "自由"],
+        "cover": f"assets/{slug}.svg",
+        "content": content,
+    }
 
 
 def build_article():
@@ -40,7 +62,7 @@ def build_article():
         "id": "punched-tape-to-natural-language",
         "title": title,
         "excerpt": "从打孔纸带、机器码到自然语言，回看人类如何一步步缩短与计算机之间的距离。",
-        "date": str(date.today()),
+        "date": "2026-07-24",
         "readingTime": "约 25 分钟",
         "tags": ["技术", "编程", "人工智能"],
         "cover": "linear-gradient(135deg, #254a61 0%, #8ab0ab 100%)",
@@ -53,7 +75,7 @@ def build_rocking_horse():
         "id": "rocking-horse",
         "title": "摇摇车",
         "excerpt": "一场迟来的尝试，让没有被满足的好奇得到了小小的回应。",
-        "date": str(date.today()),
+        "date": "2026-07-24",
         "readingTime": "约 2 分钟",
         "tags": ["随笔", "童年", "记忆"],
         "cover": "assets/rocking-horse-cover.png",
@@ -72,7 +94,7 @@ def build_internet_article():
         "id": "internet-tech-bullying",
         "title": "当互联网成为一种“科技霸凌”",
         "excerpt": "当“懂技术”成为特权，数字世界也可能变成让人无所适从的迷宫。",
-        "date": str(date.today()),
+        "date": "2026-07-24",
         "readingTime": "约 4 分钟",
         "tags": ["随笔", "互联网", "数字鸿沟"],
         "cover": "assets/internet-tech-bullying-cover.png",
@@ -104,7 +126,7 @@ def build_novel():
         "subtitle": "小说初稿（连载中）",
         "description": "围绕周叙的故乡、童年与记忆展开的小说初稿。",
         "status": "连载中",
-        "updated": str(date.today()),
+        "updated": str(date.fromtimestamp((ROOT / "还原.docx").stat().st_mtime)),
         "wordCount": f"{words / 10000:.1f} 万字",
         "cover": "linear-gradient(160deg, #243a4a 0%, #6f8c91 48%, #d4d6c8 100%)",
         "chapters": chapters,
@@ -112,7 +134,7 @@ def build_novel():
 
 
 content = {
-    "essays": [build_article(), build_rocking_horse(), build_internet_article()],
+    "essays": [build_human_value(), build_article(), build_rocking_horse(), build_internet_article()],
     "novel": build_novel(),
 }
 

@@ -265,6 +265,43 @@ img { max-width: 100%; display: block; }
 .reader-content { font-size: clamp(18px, 2.2vw, 21px); line-height: 2.05; letter-spacing: .02em; }
 .reader-content p { margin: 0 0 1.6em; }
 .reader-content p:first-child::first-letter { float: left; font-size: 4.3em; line-height: .9; padding: .08em .12em 0 0; color: var(--accent); }
+
+[data-essay-id="human-value-in-the-ai-age"] {
+  width: min(89%, 740px);
+}
+[data-essay-id="human-value-in-the-ai-age"] .reader-title {
+  font-size: clamp(24px, 7.1vw, 56px);
+  letter-spacing: -.025em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+[data-essay-id="human-value-in-the-ai-age"] .reader-subtitle {
+  text-wrap: balance;
+  margin-inline: auto;
+  max-width: 32em;
+}
+[data-essay-id="human-value-in-the-ai-age"] .reader-content {
+  font-size: clamp(17px, 2.1vw, 20px);
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+[data-essay-id="human-value-in-the-ai-age"] .reader-content h2 {
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: clamp(19px, 4.8vw, 26px);
+  line-height: 1.55;
+  margin: 2.3em 0 1em;
+  padding-top: 1.3em;
+  text-wrap: balance;
+}
+[data-essay-id="human-value-in-the-ai-age"] .reader-content h2:first-child { margin-top: 0; }
+[data-essay-id="human-value-in-the-ai-age"] .reader-content p { margin-bottom: 1.05em; }
+[data-essay-id="human-value-in-the-ai-age"] .reader-content p:last-child {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.1em;
+  text-wrap: balance;
+}
 .reader-actions { display: flex; justify-content: space-between; gap: 14px; margin-top: 60px; padding-top: 28px; border-top: 1px solid var(--line); }
 
 .chapter-layout { display: block; }
